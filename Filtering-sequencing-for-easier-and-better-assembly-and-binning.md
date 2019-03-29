@@ -83,3 +83,24 @@ The argument to do is that all contigs without any classification follow the con
 **technical hypothesis**
 
 More stringent filtering up front will help reducing assembly resource requirements, assembly size and thereby reduce binning efforts.
+
+** results **
+Looking at the read counts before and after filtering, the biggest reduction happens when applying CAT with default settings and a default database (29M out of 160-ish). 
+Adding a custom protein set to the database reduced the sequencing input with ~ 0.1 Million, then adding the option `-r 5` for less strict classification reduces another 0.4 M. 
+Being less strict in what contigs I consider for filtering adds only 0.05 M. 
+
+tool | database | settings | lines | reads | mreads
+-- | -- | -- | -- | -- | --
+trimmomatic | - | - | 638766376 | 159691594 | 159.691594
+cat | default database (nr) | default settings | 520388364 | 130097091 | 130.097091
+cat | nr + azolla high confidence proteins | default settings | 519604304 | 129901076 | 129.901076
+cat | nr + azolla high confidence proteins | setting -r=5 | 517961264 | 129490316 | 129.490316
+cat | nr + azolla high confidence proteins | setting -r=5 + filter everything except bacteria | 517751296 | 129437824 | 129.437824
+
+The improvement after including more host genome contigs seems minimal compared to the step before,  adding host specific proteins and adjust CAT parameters. 
+Overall, with custom parameters, a bit over half a million reads were filtered out extra compared to the default CAT database and settings. 
+
+Since I have had trouble with too big assemblies last weeks I'll take any reduction I can get. 
+Arguably this extra effort is not worth the extra filtered reads in a standardisation of this workflow.
+
+Although the gain of this effort is minimal when filtering with the host data, it may still be substantial when filtering the first assemblies... We'll see!
