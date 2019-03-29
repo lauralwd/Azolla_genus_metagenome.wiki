@@ -72,8 +72,14 @@ First, I chose to make a custom CAT database.
 The default in NCBI non-redundant.
 I download protein sequences of my particular host organism, 
 add them to NR and make a new diamond database to search against when doing the CAT classification. 
+
 Second, I chose parameter `-r 5` over the default `-r 10`. 
 Testing parameters 2, 5, and 10, I found that the number of bacterial contigs does not change, 
 but the amount of contigs assigned "Eukaryota" does. Hence the filter will be more efficient.
+
 Third, I chose to filter out any contigs that are non-bacterial. 
 The argument to do is that all contigs without any classification follow the contig coverage/contig length pattern of the contigs classified as plant.
+
+**technical hypothesis**
+
+More stringent filtering up front will help reducing assembly resource requirements, assembly size and thereby reduce binning efforts.
