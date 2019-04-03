@@ -97,7 +97,7 @@ cat | nr + azolla high confidence proteins | default settings | 519604304 | 1299
 cat | nr + azolla high confidence proteins | setting -r=5 | 517961264 | 129490316 | 129.490316
 cat | nr + azolla high confidence proteins | setting -r=5 + filter everything except bacteria | 517751296 | 129437824 | 129.437824
 
-Adding the chloroplast genome to the filtering fasta file after the CAT steps and subsequent filtering resulted in a fastq file with 128.2 M reads (128181166 to be exact), another million read reduction.
+Adding the chloroplast genome to the filtering fasta file after the CAT steps and subsequent filtering resulted in a fastq file with 128.2 M reads (128181166 to be exact), another million read reduction. See [Issue #31](https://github.com/lauralwd/Azolla_genus_metagenome/issues/31)
 
 The improvement after including more host genome contigs seems minimal compared to the step before,  adding host specific proteins and adjust CAT parameters. 
 
