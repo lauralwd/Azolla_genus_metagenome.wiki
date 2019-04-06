@@ -107,3 +107,6 @@ Since I have had trouble with too big assemblies last weeks I'll take any reduct
 Arguably this extra effort is not worth the extra filtered reads in a standardisation of this workflow.
 
 Although the gain of this effort is minimal when filtering with the host data, it may still be substantial when filtering the first assemblies... We'll see!
+
+**filtering sequencing for too big assemblies**
+Next I took half of the sequencing of the sample which ran out of memmory, assembled it, filtered the original sequencing with a CAT plant subset of that, which resulted in 127M reads. (that's suspiciously bad, let me check that)
