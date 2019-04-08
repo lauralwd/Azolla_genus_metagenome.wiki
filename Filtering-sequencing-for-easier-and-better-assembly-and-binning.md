@@ -109,4 +109,9 @@ Arguably this extra effort is not worth the extra filtered reads in a standardis
 Although the gain of this effort is minimal when filtering with the host data, it may still be substantial when filtering the first assemblies... We'll see!
 
 **filtering sequencing for too big assemblies**
-Next I took half of the sequencing of the sample which ran out of memmory, assembled it, filtered the original sequencing with a CAT plant subset of that, which resulted in 127M reads. (that's suspiciously bad, let me check that)
+
+Next I took half of the sequencing of the sample which ran out of memory, assembled it, filtered the original sequencing with a CAT plant subset of that (default CAT settings), which resulted in 127M reads remaining.
+Next I re-ran the subset classification with `CAT contigs -r 5`. 
+Changing the filtering taxonomy of contigs had no effect so I simplified the filter to select all Eukaryote contigs and filter the corrected full set of reads against these Eukaryote contigs. 
+This resulted again in 127M reads remaining. 
+I find this a non-satisfactory reduction.
