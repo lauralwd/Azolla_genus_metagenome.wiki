@@ -121,6 +121,10 @@ This assembly failed due to high memory usage as well.
 Using 60% of the reads the assembly succeeded. 
 I classified with CAT custom database and settings -r 5, then  filtered the corrected reads against a eukaryotic set of of the 60% assembly. 
 This resulted in  126.8M reads remaining. Clearly this is not working sufficiently. 
-Alternatively I should be binning this assembly, then classify the bins.
+Next, I slightly rewrote the workflow so that the subset assembly was binned.
+Eukaryotic bins were identified and scaffold names in those bins were also used in making the filter, besides the CAT identified contigs. 
+This resulted in a couple of hundred extra contigs.
+Filtering with this filter fasta resulted in 123.2 M reads remaining.
+
 
 
