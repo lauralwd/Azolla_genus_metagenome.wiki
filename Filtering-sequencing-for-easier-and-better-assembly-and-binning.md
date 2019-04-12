@@ -118,6 +118,9 @@ I find this a non-satisfactory reduction.
 
 Next, I use three quarters of the reads rather than one quarter. 
 This assembly failed due to high memory usage as well. 
-Using 60% of the reads the assembly succeeded. I classified with CAT custom database and settings -r 5, then  filtered the corrected reads against a eukaryotic set of of the 60% assembly. This resulted in  126.8M reads remaining. Clearly this is not working sufficiently. Alternatively I should be binning this assembly, then classify the bins.
+Using 60% of the reads the assembly succeeded. 
+I classified with CAT custom database and settings -r 5, then  filtered the corrected reads against a eukaryotic set of of the 60% assembly. 
+This resulted in  126.8M reads remaining. Clearly this is not working sufficiently. 
+Alternatively I should be binning this assembly, then classify the bins.
 
 
