@@ -89,34 +89,31 @@ Looking at the read counts before and after filtering, the biggest reduction hap
 Adding a custom protein set to the database reduced the sequencing input with ~ 0.1 Million, then adding the option `-r 5` for less strict classification reduces another 0.4 M. 
 Being less strict in what contigs I consider for filtering adds only 0.05 M. 
 
-tool | database | settings | lines | reads | mreads
--- | -- | -- | -- | -- | --
-trimmomatic | - | - | 638766376 | 159691594 | 159.691594
-cat | default database (nr) | default settings | 520388364 | 130097091 | 130.097091
-cat | nr + azolla high confidence proteins | default settings | 519604304 | 129901076 | 129.901076
-cat | nr + azolla high confidence proteins | setting -r=5 | 517961264 | 129490316 | 129.490316
-cat | nr + azolla high confidence proteins | setting -r=5 + filter everything except bacteria | 517751296 | 129437824 | 129.437824
+filter input | tool | database | settings | lines | reads | mreads
+-- | -- | -- | -- | -- | -- | --
+Azolla filiculoides | trimmomatic | - | - | 638766376 | 159691594 | 159.691594
+Azolla filiculoides | cat | default database (nr) | default settings | 520388364 | 130097091 | 130.097091
+Azolla filiculoides | cat | nr + azolla high confidence proteins | default settings | 519604304 | 129901076 | 129.901076
+Azolla filiculoides | cat | nr + azolla high confidence proteins | setting -r=5 | 517961264 | 129490316 | 129.490316
+Azolla filiculoides | cat | nr + azolla high confidence proteins | setting -r=5 + filter everything except bacteria | 517751296 | 129437824 | 129.437824
+Azolla filiculoides + chloroplast | cat | nr + azolla high confidence proteins | setting -r=5 + filter everything except bacteria |  |  | 128.181166
 
 Adding the chloroplast genome to the filtering fasta file after the CAT steps and subsequent filtering resulted in a fastq file with 128.2 M reads (128181166 to be exact), another million read reduction. See [Issue #31](https://github.com/lauralwd/Azolla_genus_metagenome/issues/31)
 
-The improvement after including more host genome contigs seems minimal compared to the step before,  adding host specific proteins and adjust CAT parameters. 
-
-Overall, with custom parameters, a bit over half a million reads were filtered out extra compared to the default CAT database and settings. 
-
-Since I have had trouble with too big assemblies last weeks I'll take any reduction I can get. 
-Arguably this extra effort is not worth the extra filtered reads in a standardisation of this workflow.
-
-Although the gain of this effort is minimal when filtering with the host data, it may still be substantial when filtering the first assemblies... We'll see!
+The improvement after including more host genome contigs seems minimal compared to the step before,  adding host specific proteins and adjust CAT parameters. Overall, with custom parameters, a bit over half a million reads were filtered out extra compared to the default CAT database and settings. Adding the chloroplast to the filter yielded in a more substantial reduction of reads than optimising the settings did.
 
 **filtering sequencing for too big assemblies**
 
-Next I took a quarter of the sequencing of the sample which ran out of memory (Azolla rubra), assembled it, filtered the original sequencing with a CAT plant subset of the assembly (default CAT settings), which resulted in 127M reads remaining.
+Since the resulting set of reads was still too big to assemble, I decided to assemble a portion of the data I filtered using the Azolla filiculoides and chloroplast references and use a eukaryotic selection of that assembly as a filter.
+First I took a quarter of the sequencing of the sample which ran out of memory (Azolla rubra) and assembled it.
+Filtering the original sequencing with a CAT plant subset of the assembly (default CAT settings), which resulted in 127M reads remaining out of the 128.2 that were put in. 
 Next I re-ran the subset classification with `CAT contigs -r 5` and the custom database with Azolla filiculoides high confidence proteins.
 Changing the filtering taxonomy of contigs had no effect so I simplified the filter to select all Eukaryote contigs and filter the corrected full set of reads against these Eukaryote contigs.
 Earlier I was less strict, not using any Eukaryotic contigs which were classified not classified as plant.
 This resulted again in 127M reads remaining; I find this a non-satisfactory reduction.
 
-** subset workflow **
+**subset workflow**
+
 Next, I use three quarters of the reads rather than one quarter. 
 This assembly failed due to high memory usage as well. 
 Reducing number of reads further resulted in a successful assembly: 60% of the reads.
@@ -131,14 +128,21 @@ This resulted in a couple of hundred extra contigs in the filter.
 Again, I filtered the full set of corrected reads against this filter of bins and contigs of the subset assembly and counting the remaining reads: 123.2 Million.
 An attempt to assemble these 123.2 M PE reads into contigs with spades failed again, running out of memory (500+GB RAM) in distance estimation.
 
-** Bigger computer **
+**Bigger computer**
+
 Since filtering the data has been time intensive and fruitless, 
 I invested in acquiring access to a computer with more RAM memory at surfsara in Amsterdam. 
 Using the 2000 GB RAM machine, the data set assembled without errors within 24 hours.
 
-** Conclusions **
+**Conclusions**
+
 When a high input (meta)genome assembly runs out of memory, 
 filtering out reads by mapping to a reference genome has worked well to reduce input size (160M to 130M).
 Optimisation yielded an extra reduction of approximately 7M reads;
 a reduction insufficient to assemble this particular dataset. 
 In hindsight I would have advised myself and others to not spend a lot of coding and calculation time in filtering but in acquiring access to a bigger machine. 
+
+
+** oops **
+
+I'm thinking that the way I used bowtie to filter was not very effective It lets through a big portion of the data for some reason. To be continued.
