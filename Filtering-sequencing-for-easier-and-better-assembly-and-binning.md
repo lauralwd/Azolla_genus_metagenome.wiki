@@ -131,7 +131,8 @@ This resulted in a couple of hundred extra contigs in the filter.
 Again, I filtered the full set of corrected reads against this filter of bins and contigs of the subset assembly and counting the remaining reads: 123.2 Million.
 An attempt to assemble these 123.2 M PE reads into contigs with spades failed again, running out of memory (500+GB RAM) in distance estimation.
 
-
+** Bigger computer **
+Since filtering the data has been time intensive and fruitless, I invested in acquiring access to a computer with more RAM memory at surfsara in Amsterdam. Using the 2000GB RAM machine, the data set assembled without errors within 24 hours.
 
 
 
