@@ -132,8 +132,13 @@ Again, I filtered the full set of corrected reads against this filter of bins an
 An attempt to assemble these 123.2 M PE reads into contigs with spades failed again, running out of memory (500+GB RAM) in distance estimation.
 
 ** Bigger computer **
-Since filtering the data has been time intensive and fruitless, I invested in acquiring access to a computer with more RAM memory at surfsara in Amsterdam. Using the 2000GB RAM machine, the data set assembled without errors within 24 hours.
+Since filtering the data has been time intensive and fruitless, 
+I invested in acquiring access to a computer with more RAM memory at surfsara in Amsterdam. 
+Using the 2000 GB RAM machine, the data set assembled without errors within 24 hours.
 
-
-
-
+** Conclusions **
+When a high input (meta)genome assembly runs out of memory, 
+filtering out reads by mapping to a reference genome has worked well to reduce input size (160M to 130M).
+Optimisation yielded an extra reduction of approximately 7M reads;
+a reduction insufficient to assemble this particular dataset. 
+In hindsight I would have advised myself and others to not spend a lot of coding and calculation time in filtering but in acquiring access to a bigger machine. 
