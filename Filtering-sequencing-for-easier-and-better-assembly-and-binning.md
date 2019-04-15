@@ -110,21 +110,29 @@ Although the gain of this effort is minimal when filtering with the host data, i
 
 **filtering sequencing for too big assemblies**
 
-Next I took a quarter of the sequencing of the sample which ran out of memory, assembled it, filtered the original sequencing with a CAT plant subset of that (default CAT settings), which resulted in 127M reads remaining.
-Next I re-ran the subset classification with `CAT contigs -r 5`. 
-Changing the filtering taxonomy of contigs had no effect so I simplified the filter to select all Eukaryote contigs and filter the corrected full set of reads against these Eukaryote contigs. 
-This resulted again in 127M reads remaining. 
-I find this a non-satisfactory reduction. 
+Next I took a quarter of the sequencing of the sample which ran out of memory (Azolla rubra), assembled it, filtered the original sequencing with a CAT plant subset of the assembly (default CAT settings), which resulted in 127M reads remaining.
+Next I re-ran the subset classification with `CAT contigs -r 5` and the custom database with Azolla filiculoides high confidence proteins.
+Changing the filtering taxonomy of contigs had no effect so I simplified the filter to select all Eukaryote contigs and filter the corrected full set of reads against these Eukaryote contigs.
+Earlier I was less strict, not using any Eukaryotic contigs which were classified not classified as plant.
+This resulted again in 127M reads remaining; I find this a non-satisfactory reduction.
 
+** subset workflow **
 Next, I use three quarters of the reads rather than one quarter. 
 This assembly failed due to high memory usage as well. 
-Using 60% of the reads the assembly succeeded. 
-I classified with CAT custom database and settings -r 5, then  filtered the corrected reads against a eukaryotic set of of the 60% assembly. 
-This resulted in  126.8M reads remaining. Clearly this is not working sufficiently. 
+Reducing number of reads further resulted in a successful assembly: 60% of the reads.
+I classified the contigs of the assembly with CAT custom database and settings `-r 5`, selected contigs classified as Eukaryotic
+and used this selection to filter the full set of corrected reads.
+This resulted in  126.8M reads remaining.  
+Clearly this is not working sufficiently. 
 Next, I slightly rewrote the workflow so that the subset assembly was binned.
-Eukaryotic bins were identified and scaffold names in those bins were also used in making the filter, besides the CAT identified contigs. 
-This resulted in a couple of hundred extra contigs.
-Filtering with this filter fasta resulted in 123.2 M reads remaining.
+Rather than using contigs classified as Eukaryotic, I binned the assembly, which is slightly more time intensive and classified the bins using CAT. 
+As a filter, I selected contigs from these Eukaryotic bins, and contigs which were classified as eukaryotic by CAT before.
+This resulted in a couple of hundred extra contigs in the filter. 
+Again, I filtered the full set of corrected reads against this filter of bins and contigs of the subset assembly and counting the remaining reads: 123.2 Million.
+An attempt to assemble these 123.2 M PE reads into contigs with spades failed again, running out of memory (500+GB RAM) in distance estimation.
+
+
+
 
 
 
